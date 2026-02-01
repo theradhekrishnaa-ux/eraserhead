@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEV Studio — Premium Web Experiences</title>
+
+<style>
+
+/* =====================================================
+   RESET & BASE
+===================================================== */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:#ffffff;
+    color:#111;
+    overflow-x:hidden;
+}
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+:root{
+    --primary:#25d366;
+    --dark:#111;
+    --gray:#6b6b6b;
+    --light:#f6f7f8;
+    --radius:20px;
+}
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+section{
+    padding:120px 7%;
+}
+
+h1{
+    font-size:3.5rem;
+    line-height:1.05;
+    letter-spacing:-1px;
+}
+
+h2{
+    font-size:2.6rem;
+    letter-spacing:-0.5px;
+}
+
+p{
+    font-size:1.05rem;
+    line-height:1.8;
+    color:var(--gray);
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+.btn{
+    display:inline-block;
+    padding:15px 38px;
+    border-radius:50px;
+    background:var(--primary);
+    color:#000;
+    font-weight:600;
+    transition:all .35s ease;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 20px 40px rgba(37,211,102,.35);
+}
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(10px);
+    z-index:1000;
+}
+
+.nav{
+    max-width:1300px;
+    margin:auto;
+    padding:22px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:1.4rem;
+    font-weight:700;
+}
+
+.nav a{
+    margin-left:32px;
+    font-weight:500;
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+.hero{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    align-items:center;
+    gap:70px;
+    max-width:1300px;
+    margin:auto;
+}
+
+.hero span{
+    color:var(--primary);
+}
+
+.hero p{
+    margin:30px 0 40px;
+    max-width:520px;
+}
+
+/* =====================================================
+   FLOATING CARDS
+===================================================== */
+.float-wrap{
+    position:relative;
+    height:420px;
+}
+
+.float{
+    position:absolute;
+    background:#fff;
+    padding:26px 30px;
+    border-radius:var(--radius);
+    box-shadow:0 30px 80px rgba(0,0,0,.12);
+    animation:float 6s ease-in-out infinite;
+}
+
+.float:nth-child(1){top:20px;left:20px;}
+.float:nth-child(2){top:140px;right:0;animation-delay:1.5s;}
+.float:nth-child(3){bottom:0;left:80px;animation-delay:3s;}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-18px);}
+}
+
+/* =====================================================
+   TRUST
+===================================================== */
+.trust{
+    background:var(--light);
+    text-align:center;
+}
+
+.trust-grid{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:40px;
+}
+
+.trust-box{
+    padding:40px;
+    background:#fff;
+    border-radius:var(--radius);
+    transition:.4s ease;
+}
+
+.trust-box:hover{
+    transform:translateY(-10px);
+}
+
+/* =====================================================
+   SERVICES
+===================================================== */
+.services-grid{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:40px;
+}
+
+.service{
+    padding:45px;
+    border-radius:var(--radius);
+    background:#fff;
+    box-shadow:0 30px 80px rgba(0,0,0,.08);
+    transition:.4s ease;
+}
+
+.service:hover{
+    transform:translateY(-12px);
+}
+
+/* =====================================================
+   PROCESS
+===================================================== */
+.process{
+    background:var(--light);
+}
+
+.process-grid{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:40px;
+}
+
+.step{
+    background:#fff;
+    padding:40px;
+    border-radius:var(--radius);
+}
+
+/* =====================================================
+   PRICING
+===================================================== */
+.pricing-grid{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:40px;
+}
+
+.price{
+    background:#fff;
+    padding:50px;
+    border-radius:var(--radius);
+    text-align:center;
+    box-shadow:0 30px 80px rgba(0,0,0,.08);
+}
+
+.price h3{
+    margin-bottom:10px;
+}
+
+.price strong{
+    font-size:2.2rem;
+}
+
+/* =====================================================
+   CTA
+===================================================== */
+.cta{
+    text-align:center;
+}
+
+.cta p{
+    max-width:500px;
+    margin:20px auto 40px;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+footer{
+    padding:50px;
+    background:#111;
+    color:#aaa;
+    text-align:center;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+@media(max-width:900px){
+    h1{font-size:2.8rem;}
+    h2{font-size:2.2rem;}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+        <div class="logo">DEV Studio</div>
+        <div>
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>We Build <span>High-Converting</span><br>Websites That Sell</h1>
+        <p>Premium websites crafted to attract, engage, and convert visitors into paying clients.</p>
+        <a href="#contact" class="btn">Start Your Project</a>
+    </div>
+
+    <div class="float-wrap">
+        <div class="float">Clean UI ✨</div>
+        <div class="float">Fast Performance ⚡</div>
+        <div class="float">Premium Design 💎</div>
+    </div>
+</section>
+
+<section class="trust">
+    <h2>Trusted by Modern Brands</h2>
+    <div class="trust-grid">
+        <div class="trust-box">Modern Design</div>
+        <div class="trust-box">Mobile First</div>
+        <div class="trust-box">SEO Friendly</div>
+        <div class="trust-box">High Conversion</div>
+    </div>
+</section>
+
+<section id="services">
+    <h2>What We Do</h2>
+    <div class="services-grid">
+        <div class="service"><h3>Business Websites</h3><p>Professional sites that build trust.</p></div>
+        <div class="service"><h3>Landing Pages</h3><p>Designed to convert visitors.</p></div>
+        <div class="service"><h3>Personal Brands</h3><p>Stand out with premium presence.</p></div>
+    </div>
+</section>
+
+<section id="process" class="process">
+    <h2>Our Process</h2>
+    <div class="process-grid">
+        <div class="step">Strategy</div>
+        <div class="step">Design</div>
+        <div class="step">Development</div>
+        <div class="step">Launch</div>
+    </div>
+</section>
+
+<section id="pricing">
+    <h2>Pricing</h2>
+    <div class="pricing-grid">
+        <div class="price"><h3>Basic</h3><strong>₹999</strong></div>
+        <div class="price"><h3>Standard</h3><strong>₹1499</strong></div>
+        <div class="price"><h3>Premium</h3><strong>₹1999</strong></div>
+    </div>
+</section>
+
+<section id="contact" class="cta">
+    <h2>Let’s Build Something Great</h2>
+    <p>Tell me about your project and I’ll turn it into a premium website.</p>
+    <a href="mailto:is.radhe.here@gmail.com" class="btn">Contact Me</a>
+</section>
+
+<footer>
+    <footer>
+    <p>© 2026 Radhe Studio. Premium Web Experiences.</p>
+    <p style="margin-top:12px;">
+        <a href="https://instagram.com/iced.soo" target="_blank">Instagram</a> |
+        <a href="https://wa.me/918252704485" target="_blank">WhatsApp</a>
+    </p>
+</footer>
+<a href="https://wa.me/918252704485" target="_blank" class="whatsapp-float">
+    WhatsApp
+</a>
+
+<style>
+.whatsapp-float{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    background:#25d366;
+    color:#000;
+    padding:14px 26px;
+    border-radius:50px;
+    font-weight:600;
+    box-shadow:0 20px 40px rgba(37,211,102,.4);
+    transition:.3s ease;
+    z-index:9999;
+}
+.whatsapp-float:hover{
+    transform:translateY(-4px);
+}
+</style>
+
+</body>
+</html>
