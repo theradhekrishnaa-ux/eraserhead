@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special 💘</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+  background: radial-gradient(circle at top, #1a0033, #000814 70%);
+  color:#eaeaff;
+  overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;width:100%;padding:15px 30px;
+  display:flex;justify-content:space-between;align-items:center;
+  background:rgba(0,0,0,0.4);backdrop-filter:blur(10px);z-index:10
+}
+nav h2{font-weight:600;letter-spacing:1px}
+nav a{color:#fff;text-decoration:none;margin-left:15px;font-size:0.9rem;opacity:.8}
+nav a:hover{opacity:1}
+
+/* HERO */
+header{
+  height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px
+}
+header h1{
+  font-size:3.5rem;
+  background:linear-gradient(90deg,#ff4bff,#6a5cff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  animation:fadeUp 1.5s ease
+}
+header p{margin-top:10px;opacity:.7}
+
+.btn{
+  margin-top:25px;padding:12px 28px;border:none;border-radius:40px;
+  background:linear-gradient(135deg,#ff4bff,#6a5cff);
+  color:white;font-size:1rem;cursor:pointer;
+  transition:.3s;box-shadow:0 0 20px rgba(255,75,255,.4)
+}
+.btn:hover{transform:scale(1.08);box-shadow:0 0 30px rgba(255,75,255,.8)}
+
+/* SECTION */
+section{padding:100px 20px;text-align:center}
+
+.card{
+  max-width:600px;margin:25px auto;padding:25px;border-radius:20px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(12px);
+  transition:.4s;border:1px solid rgba(255,255,255,0.1)
+}
+.card:hover{transform:translateY(-10px) scale(1.02)}
+
+/* TYPING EFFECT */
+.typing{
+  border-right:2px solid #fff;
+  white-space:nowrap;overflow:hidden;
+  width:0;animation:typing 4s steps(40,end) forwards, blink .8s infinite
+}
+
+/* INSTAGRAM BOX */
+.insta{
+  margin-top:30px;padding:20px;border-radius:15px;
+  background:linear-gradient(135deg,#ff006a,#ff7a00);
+  color:white;font-weight:500;box-shadow:0 0 20px rgba(255,0,106,.6)
+}
+
+.insta a{color:#fff;text-decoration:none;font-weight:700}
+
+/* FLOATING PARTICLES */
+.particle{
+  position:fixed;width:6px;height:6px;border-radius:50%;
+  background:#ff4bff;opacity:.6;animation:float 10s linear infinite
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes typing{
+  to{width:100%}
+}
+
+@keyframes blink{
+  50%{border-color:transparent}
+}
+
+@keyframes float{
+  from{transform:translateY(100vh)}
+  to{transform:translateY(-10vh)}
+}
+
+footer{padding:20px;text-align:center;font-size:.85rem;opacity:.6}
+
+</style>
+</head>
+<body>
+
+<nav>
+  <h2>hey you 👀</h2>
+  <div>
+    <a href="#about">About</a>
+    <a href="#message">Message</a>
+    <a href="#connect">Connect</a>
+  </div>
+</nav>
+
+<header>
+  <h1>Wait... this is for you 💫</h1>
+  <p class="typing">not everyone gets something like this...</p>
+  <button class="btn" onclick="scrollToSection()">see more ↓</button>
+</header>
+
+<section id="about">
+  <div class="card">
+    <h2>You’re different ✨</h2>
+    <p>Not just looks… your vibe actually stands out.</p>
+  </div>
+
+  <div class="card">
+    <h2>Why this?</h2>
+    <p>Because sending “hi” is boring… effort matters.</p>
+  </div>
+
+  <div class="card">
+    <h2>Real talk</h2>
+    <p>I don’t know where this goes… but I’d like to know you better.</p>
+  </div>
+</section>
+
+<section id="message">
+  <div class="card">
+    <h2>Click this 👇</h2>
+    <button class="btn" onclick="revealMessage()">open it</button>
+    <p id="hiddenMsg" style="display:none;margin-top:15px">
+      okay I’ll be direct… you caught my attention 💘
+    </p>
+  </div>
+</section>
+
+<section id="connect">
+  <div class="card">
+    <h2>Let’s talk?</h2>
+    <p>Don’t overthink… just text me, we might vibe 🤍</p>
+
+    <div class="insta">
+      Follow & text me on Instagram 👉 
+      <a href="https://instagram.com/voidcored" target="_blank">@voidcored</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  made with effort, not just words ❤️
+</footer>
+
+<script>
+function scrollToSection(){
+  document.getElementById('about').scrollIntoView({behavior:'smooth'});
+}
+
+function revealMessage(){
+  document.getElementById('hiddenMsg').style.display='block';
+}
+
+// particles
+setInterval(()=>{
+  const p=document.createElement('div');
+  p.classList.add('particle');
+  p.style.left=Math.random()*100+'vw';
+  p.style.animationDuration=(Math.random()*5+5)+'s';
+  document.body.appendChild(p);
+  setTimeout(()=>p.remove(),10000);
+},300);
+</script>
+
+</body>
+</html>
